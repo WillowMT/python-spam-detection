@@ -1,0 +1,120 @@
+{
+  "health": {
+    "status_code": 200,
+    "response": {
+      "status": "healthy",
+      "model_status": "loaded"
+    },
+    "headers": {
+      "date": "Wed, 17 Sep 2025 10:02:47 GMT",
+      "server": "uvicorn",
+      "content-length": "44",
+      "content-type": "application/json"
+    }
+  },
+  "model_info": {
+    "status_code": 200,
+    "response": {
+      "status": "loaded",
+      "model_type": "Naive Bayes with TF-IDF",
+      "features": 5000,
+      "classes": [
+        "ham",
+        "spam"
+      ],
+      "message": "Model is loaded and ready for predictions"
+    }
+  },
+  "predictions": [
+    {
+      "message": "FREE! Win a \u00a31000 cash prize! Text WIN to 12345 now!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "FREE! Win a \u00a31000 cash prize! Text WIN to 12345 now!",
+          "prediction": "spam",
+          "confidence": 0.9985738191672002,
+          "probabilities": {
+            "ham": 0.0014261808327981722,
+            "spam": 0.9985738191672002
+          }
+        }
+      }
+    },
+    {
+      "message": "URGENT! You have won a lottery! Call now to claim!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "URGENT! You have won a lottery! Call now to claim!",
+          "prediction": "spam",
+          "confidence": 0.9995469144175274,
+          "probabilities": {
+            "ham": 0.0004530855824718947,
+            "spam": 0.9995469144175274
+          }
+        }
+      }
+    },
+    {
+      "message": "Hey, how are you doing? Want to grab lunch tomorrow?",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Hey, how are you doing? Want to grab lunch tomorrow?",
+          "prediction": "ham",
+          "confidence": 0.9996812108754888,
+          "probabilities": {
+            "ham": 0.9996812108754888,
+            "spam": 0.0003187891245118609
+          }
+        }
+      }
+    },
+    {
+      "message": "Thanks for the meeting today. See you next week.",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Thanks for the meeting today. See you next week.",
+          "prediction": "ham",
+          "confidence": 0.9914456027643251,
+          "probabilities": {
+            "ham": 0.9914456027643251,
+            "spam": 0.008554397235675065
+          }
+        }
+      }
+    },
+    {
+      "message": "Congratulations! You've been selected for a special offer!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Congratulations! You've been selected for a special offer!",
+          "prediction": "spam",
+          "confidence": 0.8213580453258345,
+          "probabilities": {
+            "ham": 0.17864195467416577,
+            "spam": 0.8213580453258345
+          }
+        }
+      }
+    },
+    {
+      "message": "Can you pick up some milk on your way home?",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Can you pick up some milk on your way home?",
+          "prediction": "ham",
+          "confidence": 0.9991386088107874,
+          "probabilities": {
+            "ham": 0.9991386088107874,
+            "spam": 0.0008613911892133226
+          }
+        }
+      }
+    }
+  ]
+}

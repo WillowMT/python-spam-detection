@@ -169,9 +169,85 @@ The model can be retrained either:
 2. By calling the `/train` API endpoint
 3. The API automatically trains a model on startup if none exists
 
+## Docker Deployment
+
+### Quick Start with Docker
+
+```bash
+# Build and run with docker-compose
+docker-compose up --build -d
+
+# Or build and run manually
+docker build -t spam-detector .
+docker run -p 8000:8000 spam-detector
+```
+
+### Docker Commands
+
+```bash
+# Build the image
+docker build -t spam-detector .
+
+# Run the container
+docker run -p 8000:8000 spam-detector
+
+# Run in background
+docker run -d -p 8000:8000 --name spam-detector-api spam-detector
+
+# Check container status
+docker ps
+
+# View logs
+docker logs spam-detector-api
+
+# Stop container
+docker stop spam-detector-api
+
+# Remove container
+docker rm spam-detector-api
+```
+
+### Docker Compose
+
+```bash
+# Start services
+docker-compose up -d
+
+# View logs
+docker-compose logs
+
+# Stop services
+docker-compose down
+
+# Rebuild and start
+docker-compose up --build -d
+```
+
+### Docker Testing
+
+```bash
+# Test the Docker API
+python test_docker.py
+
+# Manual testing
+curl -X POST "http://localhost:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "FREE! Win a cash prize!"}'
+```
+
+### Docker Features
+
+- **Multi-stage build**: Optimized image size
+- **Non-root user**: Enhanced security
+- **Health checks**: Built-in container health monitoring
+- **Auto-training**: Model trains automatically if not found
+- **Volume mounting**: Dataset mounted read-only
+- **Environment variables**: Configurable settings
+
 ## Requirements
 
-- Python 3.7+
+- Python 3.7+ (for local development)
+- Docker & Docker Compose (for containerized deployment)
 - See `requirements.txt` for package dependencies
 
 ## Dataset
