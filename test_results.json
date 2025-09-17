@@ -1,0 +1,163 @@
+{
+  "root": {
+    "status_code": 200,
+    "response": {
+      "message": "Spam Detection API",
+      "version": "1.0.0",
+      "endpoints": {
+        "POST /predict": "Predict if a message is spam or ham",
+        "POST /train": "Retrain the model with the dataset",
+        "GET /health": "Health check endpoint"
+      }
+    }
+  },
+  "health": {
+    "status_code": 200,
+    "response": {
+      "status": "healthy",
+      "model_status": "loaded"
+    }
+  },
+  "model_info": {
+    "status_code": 200,
+    "response": {
+      "status": "loaded",
+      "model_type": "Naive Bayes with TF-IDF",
+      "features": 5000,
+      "classes": [
+        "ham",
+        "spam"
+      ],
+      "message": "Model is loaded and ready for predictions"
+    }
+  },
+  "predictions": [
+    {
+      "message": "FREE! Win a \u00a31000 cash prize! Text WIN to 12345 now!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "FREE! Win a \u00a31000 cash prize! Text WIN to 12345 now!",
+          "prediction": "spam",
+          "confidence": 0.9985738191672002,
+          "probabilities": {
+            "ham": 0.0014261808327981672,
+            "spam": 0.9985738191672002
+          }
+        }
+      }
+    },
+    {
+      "message": "URGENT! You have won a lottery! Call 09001234567 to claim your prize!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "URGENT! You have won a lottery! Call 09001234567 to claim your prize!",
+          "prediction": "spam",
+          "confidence": 0.9999156770699286,
+          "probabilities": {
+            "ham": 8.432293007060538e-05,
+            "spam": 0.9999156770699286
+          }
+        }
+      }
+    },
+    {
+      "message": "Congratulations! You've been selected for a special offer. Click here now!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Congratulations! You've been selected for a special offer. Click here now!",
+          "prediction": "spam",
+          "confidence": 0.8692517223849443,
+          "probabilities": {
+            "ham": 0.13074827761505498,
+            "spam": 0.8692517223849443
+          }
+        }
+      }
+    },
+    {
+      "message": "Hey, how are you doing? Want to grab lunch tomorrow?",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Hey, how are you doing? Want to grab lunch tomorrow?",
+          "prediction": "ham",
+          "confidence": 0.9996812108754888,
+          "probabilities": {
+            "ham": 0.9996812108754888,
+            "spam": 0.0003187891245118603
+          }
+        }
+      }
+    },
+    {
+      "message": "Thanks for the meeting today. I'll send you the documents by email.",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Thanks for the meeting today. I'll send you the documents by email.",
+          "prediction": "ham",
+          "confidence": 0.9992837746636631,
+          "probabilities": {
+            "ham": 0.9992837746636631,
+            "spam": 0.0007162253363383357
+          }
+        }
+      }
+    },
+    {
+      "message": "Can you pick up some milk on your way home? Thanks!",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "Can you pick up some milk on your way home? Thanks!",
+          "prediction": "ham",
+          "confidence": 0.9990926060096457,
+          "probabilities": {
+            "ham": 0.9990926060096457,
+            "spam": 0.0009073939903549586
+          }
+        }
+      }
+    },
+    {
+      "message": "",
+      "result": {
+        "status_code": 500,
+        "response": "{\"detail\":\"Prediction error: 400: Message cannot be empty\"}"
+      }
+    },
+    {
+      "message": "a",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "a",
+          "prediction": "ham",
+          "confidence": 0.8657687991021326,
+          "probabilities": {
+            "ham": 0.8657687991021326,
+            "spam": 0.13423120089786744
+          }
+        }
+      }
+    },
+    {
+      "message": "This is a normal message with some numbers 123 and symbols !@#",
+      "result": {
+        "status_code": 200,
+        "response": {
+          "message": "This is a normal message with some numbers 123 and symbols !@#",
+          "prediction": "ham",
+          "confidence": 0.7504663091726733,
+          "probabilities": {
+            "ham": 0.7504663091726733,
+            "spam": 0.24953369082732638
+          }
+        }
+      }
+    }
+  ]
+}
