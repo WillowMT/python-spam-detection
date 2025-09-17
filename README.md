@@ -107,14 +107,30 @@ Typical performance metrics:
 
 ```
 spam-detection/
-├── spam.csv              # Dataset
-├── spam_detector.py      # Main ML model class
-├── api.py               # FastAPI application
-├── test_api.py          # API testing script
-├── requirements.txt     # Python dependencies
-├── README.md           # This file
-├── spam_model.pkl      # Trained model (generated)
-└── test_results.json   # Test results (generated)
+├── spam.csv                    # Dataset
+├── spam_detector.py           # Main ML model class
+├── api.py                     # FastAPI application
+├── test_api.py               # API testing script
+├── quick_performance.py      # Quick performance analysis (tables)
+├── visualize_performance.py  # Visual performance analysis (charts)
+├── generate_reports.py       # Comprehensive report generator
+├── test_docker.py           # Docker API testing script
+├── Dockerfile              # Docker configuration
+├── docker-compose.yml      # Docker Compose configuration
+├── .dockerignore          # Docker ignore file
+├── requirements.txt       # Python dependencies
+├── README.md             # This file
+├── spam_model.pkl        # Trained model (generated)
+├── test_results.json     # API test results (generated)
+├── docker_test_results.json  # Docker test results (generated)
+├── performance_report_*.txt   # Performance reports (generated)
+└── *.png                     # Generated charts and visualizations
+    ├── confusion_matrix.png
+    ├── roc_curve.png
+    ├── precision_recall_curve.png
+    ├── feature_importance.png
+    ├── class_distribution.png
+    └── performance_summary.png
 ```
 
 ## Usage Examples
@@ -249,6 +265,67 @@ curl -X POST "http://localhost:8000/predict" \
 - Python 3.7+ (for local development)
 - Docker & Docker Compose (for containerized deployment)
 - See `requirements.txt` for package dependencies
+
+## Performance Analysis & Visualization
+
+### Quick Performance Analysis
+
+```bash
+# Display performance tables and metrics
+python quick_performance.py
+```
+
+**Sample Output:**
+- **Accuracy**: 98.38%
+- **Precision (Spam)**: 99.25%
+- **Recall (Spam)**: 88.59%
+- **F1-Score (Spam)**: 93.62%
+
+### Visual Performance Reports
+
+```bash
+# Generate comprehensive visual charts
+python visualize_performance.py
+
+# Generate all reports (tables + charts)
+python generate_reports.py
+```
+
+**Generated Visualizations:**
+- `confusion_matrix.png` - Confusion matrix heatmap
+- `roc_curve.png` - ROC curve with AUC score
+- `precision_recall_curve.png` - Precision-Recall curve
+- `feature_importance.png` - Top TF-IDF features for spam detection
+- `class_distribution.png` - Dataset class distribution
+- `performance_summary.png` - Comprehensive performance dashboard
+
+### Key Performance Metrics
+
+| Metric | Value | Assessment |
+|--------|-------|------------|
+| **Overall Accuracy** | 98.38% | 🏆 Excellent |
+| **Spam Precision** | 99.25% | 🏆 Excellent |
+| **Spam Recall** | 88.59% | ✅ Good |
+| **ROC AUC** | 0.990 | 🏆 Excellent |
+| **PR AUC** | 0.964 | 🏆 Excellent |
+| **False Positive Rate** | 0.10% | 🟢 Very Low |
+| **False Negative Rate** | 11.41% | 🟡 Moderate |
+
+### Top Spam Indicators
+
+The model identifies these key features for spam detection:
+1. **'claim'** (score: 6.311)
+2. **'prize'** (score: 6.079) 
+3. **'won'** (score: 5.970)
+4. **'guaranteed'** (score: 5.532)
+5. **'ppm'** (score: 5.475)
+
+### Error Analysis
+
+- **Total Errors**: 1.62% (18 out of 1,114 test messages)
+- **False Positives**: 1 message (Ham → Spam)
+- **False Negatives**: 17 messages (Spam → Ham)
+- **Impact**: Low false positive rate, moderate false negative rate
 
 ## Dataset
 

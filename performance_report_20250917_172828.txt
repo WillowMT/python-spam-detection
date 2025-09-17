@@ -1,0 +1,25 @@
+SPAM DETECTION MODEL - PERFORMANCE REPORT
+============================================================
+Generated: 2025-09-17 17:28:28
+
+PERFORMANCE METRICS:
+------------------------------
+Accuracy: 0.9838 (98.38%)
+False Positive Rate: 0.10%
+False Negative Rate: 11.41%
+
+RECOMMENDATIONS:
+------------------------------
+1. 🔴 High false negative rate - consider tuning for better spam detection
+2. 🏆 Excellent performance - model is production ready
+
+GENERATED VISUALIZATIONS:
+------------------------------
+✅ confusion_matrix.png
+✅ roc_curve.png
+✅ precision_recall_curve.png
+✅ feature_importance.png
+✅ class_distribution.png
+✅ performance_summary.png
+
+Report saved: performance_report_20250917_172828.txt
